@@ -60,7 +60,7 @@ titanic-survival-analysis/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/titanic-survival-analysis.git
+git clone https://github.com/Birhanegeb/titanic-survival-analysis.git
 cd titanic-survival-analysis
 ```
 
@@ -78,19 +78,13 @@ pip install -r requirements.txt
 
 The dataset is not included in this repository. Download it from Kaggle:
 
-1. Go to the [Kaggle Titanic competition data page](https://www.kaggle.com/competitions/titanic/data). You need a free Kaggle account, and you must accept the competition rules before downloading.
-2. Download `train.csv`.
-3. Create a `data/` folder in the project and put the file there, so its path is `data/train.csv`.
+1. Go to the [Kaggle Titanic competition data page](https://www.kaggle.com/competitions/titanic/data). You need a free Kaggle account.
+2. Download the data and export it, I found Three datas for train, test and sample predictive
+3. Create a `data/` folder in the project and put the files there, so its path is `data/train.csv`, just for this week train.csv is enouph for me.
 
 ### 4. Open and run the notebook
 
 **In VS Code:** open `titanic_analysis.ipynb`, click **Select Kernel** in the top right and choose `.venv`, then click **Run All**.
-
-**In Jupyter:**
-
-```bash
-jupyter notebook titanic_analysis.ipynb
-```
 
 Then choose **Run → Run All Cells**.
 
