@@ -1,0 +1,35 @@
+
+# Claude Code local configuration
+.claude/
+
+# Claude local settings
+.claude/settings.local.json
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
+
+# Kaggle dataset (download from Kaggle, see README)
+data/

@@ -1,0 +1,7 @@
+# Week 1: Explore a Dataset with Pandas
+pandas        # load and explore data (read_csv, head, info, describe, groupby)
+numpy         # numeric operations (used by pandas)
+matplotlib    # basic charts and saving PNGs
+seaborn       # nicer charts, heatmap, and load_dataset('titanic')
+jupyter       # run the notebook
+ipykernel     # lets VS Code use .venv as the notebook kernel
