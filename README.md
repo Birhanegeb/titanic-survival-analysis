@@ -17,7 +17,10 @@ Who was most likely to survive the Titanic disaster, and how much did passenger 
 
 ## Week 1 findings
 
-The analysis uses the Kaggle training set: 891 passengers, 12 columns.
+The analysis uses the Kaggle training set: 891 passengers, 12 columns. form 
+```bash
+ https://www.kaggle.com/competitions/titanic/data
+```
 
 - **Overall:** 38.4% of passengers survived.
 - **Sex was the biggest factor:** 74.2% of women survived, compared with 18.9% of men.
