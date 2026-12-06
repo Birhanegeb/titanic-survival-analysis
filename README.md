@@ -1,6 +1,23 @@
 # InsightHub: Titanic Survival Analysis
 
-An end-to-end data science project on the Titanic passenger dataset: exploring the data, cleaning it, training a survival prediction model, and presenting the results in an interactive dashboard.
+> Built during the **SkillMe Data Science Internship** ( 1 Month remote) as the project *InsightHub: Interactive Data Intelligence & ML Dashboard*.
+
+## Mission
+
+Turn raw data into decisions people can explore themselves.
+
+InsightHub follows the full life cycle of a real data science project on a single dataset: asking a clear question, understanding and cleaning messy data, building a model that makes predictions, and delivering the results as an interactive dashboard that anyone can use in a browser, with no code required.
+
+The Titanic passenger data is the starting point: 891 real passengers, with missing values, skewed columns and strong patterns to uncover. Every finding in this project is based on the actual numbers in the analysis, and every step is documented so that it can be reproduced from scratch.
+
+## What this project demonstrates
+
+- **Exploratory data analysis:** inspecting data quality, finding missing values and comparing groups with pandas
+- **Data cleaning and feature engineering:** documented, repeatable decisions for missing values, outliers and new features
+- **Machine learning:** training and comparing models with scikit-learn, evaluated honestly on held-out test data
+- **Communication:** clear charts, written findings and an interactive Streamlit dashboard
+
+## Progress
 
 The project is built over four weeks. **Week 1 (exploratory data analysis) is complete.**
 
@@ -17,7 +34,7 @@ Who was most likely to survive the Titanic disaster, and how much did passenger 
 
 ## Week 1 findings
 
-The analysis uses the Kaggle training set: 891 passengers, 12 columns. from [Kaggle Titanic competition data page](https://www.kaggle.com/competitions/titanic/data)
+The analysis uses the training set from the [Kaggle Titanic competition](https://www.kaggle.com/competitions/titanic/data): 891 passengers, 12 columns.
 
 - **Overall:** 38.4% of passengers survived.
 - **Sex was the biggest factor:** 74.2% of women survived, compared with 18.9% of men.
@@ -57,7 +74,7 @@ titanic-survival-analysis/
 
 ## How to run the notebook
 
-### 1. Clone the repository
+### 1. Clone the repository from my github:
 
 ```bash
 git clone https://github.com/Birhanegeb/titanic-survival-analysis.git
@@ -65,8 +82,6 @@ cd titanic-survival-analysis
 ```
 
 ### 2. Create a virtual environment and install the dependencies
-
-Requires Python 3.11 or newer.
 
 ```bash
 python3 -m venv .venv
@@ -78,15 +93,13 @@ pip install -r requirements.txt
 
 The dataset is not included in this repository. Download it from Kaggle:
 
-1. Go to the [Kaggle Titanic competition data page](https://www.kaggle.com/competitions/titanic/data). You need a free Kaggle account.
-2. Download the data and export it, I found Three datas for train, test and sample predictive
-3. Create a `data/` folder in the project and put the files there, so its path is `data/train.csv`, just for this week train.csv is enouph for me.
+1. Go to the [Kaggle Titanic competition data page](https://www.kaggle.com/competitions/titanic/data)
+2. Download the data. It contains three files: `train.csv`, `test.csv` and `gender_submission.csv`.
+3. Put the files in a `data/` folder in the project. week1 analysis uses only `data/train.csv`.
 
 ### 4. Open and run the notebook
 
-**In VS Code:** open `titanic_analysis.ipynb`, click **Select Kernel** in the top right and choose `.venv`, then click **Run All**.
-
-Then choose **Run → Run All Cells**.
+open `titanic_analysis.ipynb`, click **Select Kernel** in the top right and choose `.venv`, then click **Run All**.
 
 The notebook runs from top to bottom and saves its charts as PNG files in `images/`.
 
