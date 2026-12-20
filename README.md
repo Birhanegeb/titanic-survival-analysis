@@ -19,13 +19,13 @@ The Titanic passenger data is the starting point: 891 real passengers, with miss
 
 ## Progress
 
-The project is built over four weeks. **Weeks 1 and 2 (exploratory data analysis, cleaning and feature engineering) are complete.**
+The project is built over four weeks. **Weeks 1 to 3 (exploratory data analysis, cleaning and feature engineering, and machine learning) are complete.**
 
 | Week | Focus | Status |
 |---|---|---|
 | 1 | Explore the dataset with pandas | ✅ Done |
 | 2 | Clean the data and engineer features | ✅ Done |
-| 3 | Train and evaluate prediction models with scikit-learn | Planned |
+| 3 | Train and evaluate prediction models with scikit-learn | ✅ Done |
 | 4 | Streamlit dashboard and final write-up | Planned |
 
 ## The question
@@ -75,7 +75,7 @@ New features: `family_size` (siblings/spouses + parents/children + self), `is_al
 - **Age groups:** 58.0% of children aged 0–12 survived, compared with 38.9% of adults. Age had almost no linear correlation with survival (-0.08), but grouping shows a clear advantage for young children.
 - **Sanity check:** re-running the Week 1 analysis on the cleaned data gave exactly the same survival rates by class and sex.
 
-The cleaned data is saved as `data/titanic_clean.csv` (891 rows, 15 columns, no missing values) for modelling in Week 3. The fill values were calculated from all 891 passengers. In Week 3 they will be learned from the training data only, inside a scikit-learn pipeline, to avoid data leakage.
+The cleaned data is saved as `data/titanic_clean.csv` (891 rows, 15 columns, no missing values) for modelling in Week 3. The age fill values were calculated from all 891 passengers. Week 3 notes the small leak this causes.
 
 ### Charts
 
@@ -83,12 +83,49 @@ The cleaned data is saved as `data/titanic_clean.csv` (891 rows, 15 columns, no 
 
 ![Fare distribution and outliers](images/fare_boxplot.png)
 
+## Week 3: Training and evaluating models
+
+Two classifiers were trained on `data/titanic_clean.csv` with nine features: `pclass`, `sex_male`, `age`, `fare`, `family_size`, `is_alone`, `has_cabin`, `embarked_Q` and `embarked_S`.
+
+### Train/test split
+
+`data/test.csv` has no `survived` column, so it cannot be used to measure accuracy, precision or recall. Instead, the 891 labelled passengers were split with `train_test_split(X, y, test_size=0.2, random_state=42)` into **712 training** and **179 test** passengers. `assert` checks confirm that no passenger appears in both sets. For logistic regression, the `StandardScaler` sits inside a pipeline, so it is fitted on the training data only.
+
+### Results on the 179 test passengers
+
+| Model | Accuracy | Precision | Recall | Training accuracy | 5-fold CV accuracy |
+|---|---|---|---|---|---|
+| Logistic regression | 81.6% | 80.6% | 73.0% | 80.1% | 80.1% |
+| Random forest (default, 200 trees) | 82.1% | 78.4% | 78.4% | 98.3% | 80.1% |
+| **Tuned random forest** (`max_depth=7`, 300 trees) | **83.8%** | **85.7%** | 73.0% | 90.4% | 82.7% |
+
+![Confusion matrices for both models](images/confusion_matrices.png)
+
+### Which model performed better?
+
+The default random forest beat logistic regression by only one passenger on the test set (82.1% vs 81.6%), but it found more survivors (recall 78.4% vs 73.0%). Logistic regression was more precise (80.6% vs 78.4%). The forest scored 98.3% on its own training data, which shows it memorised much of it, and both models had the same 80.1% cross-validation accuracy, so the two default models are effectively tied. A simple linear model already captures the main pattern (sex, class, family size). As a stretch goal, `GridSearchCV` limited the tree depth to 7. This reduced the overfitting and gave the best result: 83.8% accuracy and 85.7% precision, with 29 test mistakes compared with 32–33 for the other models. This tuned forest is the saved model.
+
+### Which features mattered most?
+
+![Logistic regression coefficients and random forest feature importances](images/feature_importance.png)
+
+- **Sex is the strongest predictor in both models:** its logistic regression coefficient is -1.25 and its forest importance is 0.265.
+- In logistic regression, class (-0.63), family size (-0.61) and age (-0.42) follow.
+- The forest ranks `fare` and `age` almost level with sex. Impurity-based importance favours continuous columns with many split points, so these values overstate how much fare and age matter.
+
+### Saved model
+
+The best model is saved with `joblib.dump` to `models/titanic_best_model.joblib`. The notebook reloads it with `joblib.load`, checks that it gives identical predictions on the test set, and uses it to predict the 418 passengers in `data/test.csv` (saved as `data/submission.csv`). Missing ages and fares in `test.csv` are filled with values learned from the training passengers only.
+
+**Limitation:** the age medians in `titanic_clean.csv` were calculated in Week 2 from all 891 passengers, including the 179 later used for testing. This is a small leak, because it only affects the fill value for the missing ages.
+
 ## Project structure
 
 ```
 titanic-survival-analysis/
 ├── data/                     # Kaggle CSV files and titanic_clean.csv (not in the repository, see setup)
 ├── images/                   # Charts exported from the notebook
+├── models/                   # Saved best model (titanic_best_model.joblib)
 ├── titanic_analysis.ipynb    # Main analysis notebook
 ├── requirements.txt          # Python dependencies
 └── README.md
@@ -117,14 +154,14 @@ The dataset is not included in this repository. Download it from Kaggle:
 
 1. Go to the [Kaggle Titanic competition data page](https://www.kaggle.com/competitions/titanic/data)
 2. Download the data. It contains three files: `train.csv`, `test.csv` and `gender_submission.csv`.
-3. Put the files in a `data/` folder in the project. The analysis uses only `data/train.csv`.
+3. Put the files in a `data/` folder in the project. The analysis and models are built from `data/train.csv`. `data/test.csv` is used only at the end, for predictions with the saved model.
 
 ### 4. Open and run the notebook
 
 open `titanic_analysis.ipynb`, click **Select Kernel** in the top right and choose `.venv`, then click **Run All**.
 
-The notebook runs from top to bottom. It saves its charts as PNG files in `images/` and writes the cleaned dataset to `data/titanic_clean.csv`.
+The notebook runs from top to bottom. It saves its charts as PNG files in `images/`, writes the cleaned dataset to `data/titanic_clean.csv`, saves the best model to `models/titanic_best_model.joblib` and writes the predictions for `data/test.csv` to `data/submission.csv`.
 
 ## Tools
 
-Python, pandas, NumPy, matplotlib, seaborn, Jupyter.
+Python, pandas, NumPy, matplotlib, seaborn, scikit-learn, joblib, Jupyter.
