@@ -99,7 +99,8 @@ Two classifiers were trained on `data/titanic_clean.csv` with nine features: `pc
 | Random forest (default, 200 trees) | 82.1% | 78.4% | 78.4% | 98.3% | 80.1% |
 | **Tuned random forest** (`max_depth=7`, 300 trees) | **83.8%** | **85.7%** | 73.0% | 90.4% | 82.7% |
 
-![Confusion matrices for both models](images/confusion_matrices.png)
+![Confusion matrices for both models](images/confusion_matrices.png)0
+
 
 ### Which model performed better?
 
