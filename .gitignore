@@ -1,5 +1,6 @@
 
-# Claude Code local configuration
+# Agent skills and Claude Code local configuration
+.agents/
 .claude/
 
 # Claude local settings
