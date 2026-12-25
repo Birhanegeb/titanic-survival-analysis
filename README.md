@@ -19,14 +19,14 @@ The Titanic passenger data is the starting point: 891 real passengers, with miss
 
 ## Progress
 
-The project is built over four weeks. **Weeks 1 to 3 (exploratory data analysis, cleaning and feature engineering, and machine learning) are complete.**
+The project is built over four weeks. **All four weeks are complete.**
 
 | Week | Focus | Status |
 |---|---|---|
 | 1 | Explore the dataset with pandas | ✅ Done |
 | 2 | Clean the data and engineer features | ✅ Done |
 | 3 | Train and evaluate prediction models with scikit-learn | ✅ Done |
-| 4 | Streamlit dashboard and final write-up | Planned |
+| 4 | Streamlit dashboard and final write-up | ✅ Done |
 
 ## The question
 
@@ -99,7 +99,7 @@ Two classifiers were trained on `data/titanic_clean.csv` with nine features: `pc
 | Random forest (default, 200 trees) | 82.1% | 78.4% | 78.4% | 98.3% | 80.1% |
 | **Tuned random forest** (`max_depth=7`, 300 trees) | **83.8%** | **85.7%** | 73.0% | 90.4% | 82.7% |
 
-![Confusion matrices for both models](images/confusion_matrices.png)0
+![Confusion matrices for both models](images/confusion_matrices.png)
 
 
 ### Which model performed better?
@@ -120,13 +120,43 @@ The best model is saved with `joblib.dump` to `models/titanic_best_model.joblib`
 
 **Limitation:** the age medians in `titanic_clean.csv` were calculated in Week 2 from all 891 passengers, including the 179 later used for testing. This is a small leak, because it only affects the fill value for the missing ages.
 
+## Week 4: Interactive dashboard
+
+The Streamlit dashboard (`app.py`) puts the findings and the saved model in the browser, with no code needed to use it. The sidebar always shows the model's test accuracy, precision and recall. See [How to run the dashboard](#how-to-run-the-dashboard) to try it.
+
+### Predict a passenger
+
+Choose a class, sex, age, fare, family size, port and whether a cabin was recorded. The prediction and the chance of survival update with every change.
+
+![Predict a passenger tab with the passenger inputs and a survival prediction](images/dashboard_predict.png)
+
+### Analysis
+
+The main findings from Weeks 1 and 2, with their charts.
+
+![Analysis tab with key findings and charts](images/dashboard_analysis.png)
+
+### Predict from a CSV
+
+Upload a CSV in the Kaggle format to predict every passenger at once, then download the results. Missing ages, fares and ports are filled in as in the notebook, and files with missing columns or invalid values get a clear error message. The screenshot shows `data/test.csv`: 418 passengers, of whom 32.8% are predicted to survive.
+
+![Predict from a CSV tab with predictions for 418 passengers](images/dashboard_batch.png)
+
+### About the model
+
+A comparison of the three models on the test set, and the feature importances of the saved model.
+
+![About the model tab with the model comparison and feature importances](images/dashboard_model.png)
+
 ## Project structure
 
 ```
 titanic-survival-analysis/
 ├── data/                     # Kaggle CSV files and titanic_clean.csv (not in the repository, see setup)
-├── images/                   # Charts exported from the notebook
+├── images/                   # Charts from the notebook and dashboard screenshots
 ├── models/                   # Saved best model (titanic_best_model.joblib)
+├── app.py                    # Streamlit dashboard
+├── model_utils.py            # Model loading, feature building and prediction for the dashboard
 ├── titanic_analysis.ipynb    # Main analysis notebook
 ├── requirements.txt          # Python dependencies
 └── README.md
@@ -163,6 +193,16 @@ open `titanic_analysis.ipynb`, click **Select Kernel** in the top right and choo
 
 The notebook runs from top to bottom. It saves its charts as PNG files in `images/`, writes the cleaned dataset to `data/titanic_clean.csv`, saves the best model to `models/titanic_best_model.joblib` and writes the predictions for `data/test.csv` to `data/submission.csv`.
 
+## How to run the dashboard
+
+Follow steps 1 and 2 above, then run this from the project folder with the virtual environment activated:
+
+```bash
+streamlit run app.py
+```
+
+It opens in your browser at `http://localhost:8501`. The dashboard needs the saved model, `models/titanic_best_model.joblib`. If the file is missing, run the notebook first to create it.
+
 ## Tools
 
-Python, pandas, NumPy, matplotlib, seaborn, scikit-learn, joblib, Jupyter.
+Python, pandas, NumPy, matplotlib, seaborn, scikit-learn, joblib, Jupyter, Streamlit.

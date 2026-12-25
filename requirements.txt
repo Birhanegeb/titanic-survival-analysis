@@ -9,3 +9,6 @@ ipykernel     # lets VS Code use .venv as the notebook kernel
 # Week 3: Machine learning
 scikit-learn  # train/test split, models, metrics, GridSearchCV
 joblib        # save and reload the trained model
+
+# Week 4: Dashboard
+streamlit     # interactive web dashboard (app.py)
